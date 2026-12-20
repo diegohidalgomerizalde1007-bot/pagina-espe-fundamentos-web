@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="es-EC">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Universidad de las Fuerzas Armadas ESPE | Ecuador</title>
+  <meta name="description" content="Explora las carreras, sedes, noticias, eventos y servicios de la Universidad de las Fuerzas Armadas ESPE.">
+  <link rel="icon" href="recursos/escudo.png">
+  <link rel="preload" href="recursos/manrope.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body id="inicio">
+  <!-- BEM: bloque independiente, bloque__elemento y clase adicional bloque--variante. -->
+  <a class="salto" href="#contenido">Ir al contenido principal</a>
+  <header class="cabecera">
+    <!-- ESPE: marca, servicios y redes. IA: iconos locales y navegación compartida. -->
+    <div class="barra">
+      <div class="marco barra__interior">
+        <nav class="barra__servicios" aria-label="Servicios institucionales">
+          <a class="barra__enlace" href="https://miespe.espe.edu.ec/"><svg class="icono" aria-hidden="true" viewBox="0 0 24 24"><path d="M16 7a4 4 0 1 1-8 0 4 4 0 1 1 8 0ZM4 21v-2a6 6 0 0 1 6-6h4a6 6 0 0 1 6 6v2"/></svg>Mi ESPE</a>
+          <a class="barra__enlace" href="https://www.espe.edu.ec/bibliotecas/"><svg class="icono" aria-hidden="true" viewBox="0 0 24 24"><path d="M12 6Q7 3 2 5v15q5-2 10 1 5-3 10-1V5Q17 3 12 6V21"/></svg>Biblioteca</a>
+          <a class="barra__enlace" href="#alumni"><svg class="icono" aria-hidden="true" viewBox="0 0 24 24"><path d="m1 9 11-5 11 5-11 5L1 9Zm4 2v6q7 5 14 0v-6m3-1v7"/></svg>Alumni</a>
+          <a class="barra__enlace" href="https://www.espe.edu.ec/medios/"><svg class="icono" aria-hidden="true" viewBox="0 0 24 24"><path d="M3 5h15v14a2 2 0 0 0 4 0V8h-4M3 5v14q0 2 2 2h15M7 9h7m-7 4h7m-7 4h4"/></svg>Medios</a>
+        </nav>
+        <nav class="redes" aria-label="Redes institucionales">
+          <a class="redes__enlace" href="https://www.facebook.com/ESPE.U/" aria-label="Facebook"><svg class="icono" aria-hidden="true" viewBox="0 0 24 24"><path d="M14 22v-9h3l.6-4H14V7q0-2 2-2h2V2h-3q-5 0-5 5v2H7v4h3v9Z"/></svg></a>
+          <a class="redes__enlace" href="https://www.instagram.com/espe.u/" aria-label="Instagram"><svg class="icono" aria-hidden="true" viewBox="0 0 24 24"><path d="M8 3h8q5 0 5 5v8q0 5-5 5H8q-5 0-5-5V8q0-5 5-5ZM16 12a4 4 0 1 1-8 0 4 4 0 1 1 8 0ZM17 7h.1"/></svg></a>
+          <a class="redes__enlace" href="https://x.com/ESPEU" aria-label="X"><svg class="icono" aria-hidden="true" viewBox="0 0 24 24"><path d="M3 3h5l13 18h-5ZM4 21l7-8m3-3 6-7"/></svg></a>
+          <a class="redes__enlace" href="https://www.youtube.com/channel/UCjRzHl4K3cY5RhERJoIme-Q" aria-label="YouTube"><svg class="icono" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 5h14q3 0 3 7t-3 7H5q-3 0-3-7t3-7ZM10 9l5 3-5 3Z"/></svg></a>
+        </nav>
+        <a class="barra__idioma" href="https://www.espe.edu.ec/en/" hreflang="en" aria-label="Sitio oficial en inglés"><svg class="icono" aria-hidden="true" viewBox="0 0 24 24"><path d="M22 12a10 10 0 1 1-20 0 10 10 0 1 1 20 0ZM2 12h20M12 2q-8 10 0 20 8-10 0-20Z"/></svg> EN</a>
+      </div>
+    </div>
+
+    <!-- Una sola navegación para todos los tamaños. El control nativo conserva el estado. -->
+    <div class="marco cabecera__fila">
+      <a class="cabecera__marca" href="#inicio"><img src="recursos/espe.png" width="1081" height="300" alt="ESPE, Universidad de las Fuerzas Armadas, inicio"></a>
+      <input class="cabecera__control oculto" type="checkbox" id="menu" aria-controls="navegacion">
+      <label class="cabecera__abrir" for="menu"><svg class="icono" aria-hidden="true" viewBox="0 0 24 24"><path d="M2 5h20M2 12h20M2 19h20"/></svg><span class="oculto">Mostrar menú principal</span></label>
+      <nav class="menu" aria-label="Principal" id="navegacion">
+        <a class="menu__enlace" href="#inicio" aria-current="page">Inicio</a>
+        <a class="menu__enlace" href="#universidad">La Universidad</a>
+        <a class="menu__enlace" href="#oferta">Oferta Académica</a>
+        <a class="menu__enlace" href="#investigacion">Investigación</a>
+        <a class="menu__enlace" href="https://www.espe.edu.ec/vinculacion/">Vinculación</a>
+        <a class="menu__enlace" href="#noticias">Noticias</a>
+        <a class="menu__enlace" href="#contacto">Contacto</a>
+      </nav>
+      <!-- El navegador abre y cierra la búsqueda, incluso con Escape. -->
+      <button class="cabecera__buscar" type="button" popovertarget="busqueda" aria-label="Buscar en la ESPE"><svg class="icono" aria-hidden="true" viewBox="0 0 24 24"><path d="M17.5 10a7.5 7.5 0 1 1-15 0 7.5 7.5 0 1 1 15 0ZM16 16l6 6"/></svg></button>
+      <form class="busqueda" id="busqueda" role="search" popover action="https://www.espe.edu.ec/resultados/" method="get">
+        <label class="busqueda__titulo" for="consulta">Buscar en la ESPE</label>
+        <button class="busqueda__cerrar" type="button" popovertarget="busqueda" popovertargetaction="hide" aria-label="Cerrar búsqueda"><svg class="icono" aria-hidden="true" viewBox="0 0 24 24"><path d="M4 4l16 16M4 20 20 4"/></svg></button>
+        <input class="busqueda__campo" type="search" id="consulta" name="wespe_q" placeholder="Carreras, trámites, noticias…" required autofocus>
+        <button class="boton" type="submit">Buscar</button>
+      </form>
+    </div>
+  </header>
+
+  <main id="contenido">
+  </main>
+</body>
+</html>

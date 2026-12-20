@@ -1,0 +1,145 @@
+/* ESPE aporta la identidad verde y dorada, las secciones y sus contenidos.
+   IA: estilos propios, tipografía local, Flexbox, Grid y cuatro puntos de ruptura.
+   BEM: .bloque, .bloque__elemento y modificadores que acompañan a la clase base.
+   Las reglas iniciales sirven para móvil. Las consultas amplían el espacio disponible. */
+@font-face {
+  font-family: Manrope;
+  src: url("recursos/manrope.woff2") format("woff2");
+  font-weight: 200 800;
+  font-display: swap;
+}
+
+:root {
+  --verde: #006844;
+  --bosque: #004b35;
+  --oscuro: #003628;
+  --oro: #ffca38;
+  --tinta: #122b26;
+  --gris: #50615c;
+  --nube: #f3f7f5;
+  --linea: #dce6e1;
+  --blanco: #fff;
+  --fuente: Manrope, "Segoe UI", sans-serif;
+  --paso: .5rem;
+  --aire: 1.5rem;
+  --seccion: clamp(3rem, 5vw, 5rem);
+  --ancho: 78rem;
+  --margen: 5%;
+  --radio: 1rem;
+  --radio-control: .55rem;
+  --sombra: 0 9px 32px #002f241a, 0 2px 6px #002f240a;
+  --ritmo: .2s ease;
+}
+
+/* Base y elementos compartidos. */
+*, *::before, *::after { box-sizing: border-box; }
+body, h1, h2, h3, p { margin: 0; }
+body { font: 500 1rem/1.6 var(--fuente); color: var(--tinta); }
+a { color: inherit; text-decoration: none; }
+a:hover { text-decoration: underline; text-underline-offset: .24em; }
+img { display: block; max-width: 100%; height: auto; }
+input, button { color: inherit; font: inherit; }
+button { padding: 0; background: none; border: 0; cursor: pointer; }
+h1, h2, h3 { line-height: 1.22; font-weight: 800; letter-spacing: -.035em; }
+h3 { font-size: 1.25rem; line-height: 1.35; }
+.marco { width: min(var(--ancho), 100% - 2 * var(--margen)); margin-inline: auto; }
+.icono {
+  width: 1.25em;
+  height: 1.25em;
+  flex: none;
+  stroke: currentColor;
+  fill: none;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  vertical-align: middle;
+}
+.texto { font-size: .96rem; color: var(--gris); }
+
+/* El contorno doble se distingue en fondos oscuros y claros. */
+:focus-visible, .cabecera__control:focus-visible + .cabecera__abrir {
+  outline: 3px solid #184aac;
+  outline-offset: 2px;
+  box-shadow: 0 0 0 6px white;
+}
+.oculto, .salto:not(:focus) {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  clip-path: inset(50%);
+  overflow: hidden;
+  white-space: nowrap;
+}
+.salto:focus { position: fixed; z-index: 5; top: 1rem; left: 1rem; background: white; padding: 1rem; }
+
+/* Controles de acción y enlaces con flecha. */
+.boton, .enlace, .portada__tour, .pie__volver {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: .6rem;
+  font-weight: 800;
+  font-size: .94rem;
+  min-height: 2.75rem;
+}
+.boton {
+  padding: .85rem 1.25rem;
+  background: var(--verde);
+  color: white;
+  border-radius: var(--radio-control);
+  transition: background var(--ritmo);
+}
+.boton:hover { background: var(--bosque); text-decoration: none; }
+.boton--principal { color: #102c22; background: var(--oro); gap: 1rem; }
+.boton--principal:hover { background: #ffdc78; }
+.enlace { color: var(--verde); }
+.enlace .icono, .boton .icono { transition: transform var(--ritmo); }
+.enlace:hover .icono, .boton:hover .icono { transform: translateX(3px); }
+
+/* Franja institucional. Las redes también están disponibles en el pie. */
+.barra { background: var(--bosque); color: white; font-size: .8rem; font-weight: 650; }
+.barra__interior, .barra__servicios, .barra__enlace, .barra__idioma, .redes, .redes__enlace {
+  display: flex;
+  align-items: center;
+}
+.barra__servicios { margin-right: auto; gap: 1rem; }
+.barra__enlace, .barra__idioma { gap: .42rem; min-height: 2.55rem; }
+.barra__enlace:nth-last-child(-n+2), .barra .redes { display: none; }
+.redes { gap: .25rem; }
+.redes__enlace { justify-content: center; width: 2rem; min-height: 2.1rem; }
+.redes__enlace:hover { color: var(--oro); }
+
+/* El menú móvil se despliega en el flujo para no ocultar contenido. */
+.cabecera__fila { display: flex; align-items: center; flex-wrap: wrap; padding-block: .85rem; }
+.cabecera__marca { width: clamp(8rem, 37vw, 11.5rem); margin-right: auto; }
+.cabecera__buscar, .cabecera__abrir, .busqueda__cerrar {
+  display: grid;
+  place-items: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  font-size: 1.13rem;
+  border-radius: 50%;
+  cursor: pointer;
+}
+.cabecera__buscar { color: var(--verde); background: var(--nube); }
+.cabecera__buscar:hover, .cabecera__abrir:hover { background: var(--linea); }
+.cabecera__abrir { margin-right: .5rem; }
+.menu { display: none; width: 100%; flex-direction: column; order: 1; padding-top: .75rem; }
+.cabecera__control:checked ~ .menu { display: flex; }
+.menu__enlace { padding: .7rem 0; font-weight: 750; font-size: .92rem; }
+.menu__enlace:hover, .menu__enlace[aria-current] { color: var(--verde); }
+
+/* Buscador nativo conectado al servicio institucional. */
+.busqueda {
+  width: min(92%, 38rem);
+  border: 0;
+  padding: 1.35rem;
+  border-radius: var(--radio);
+  color: var(--tinta);
+}
+.busqueda:popover-open { display: grid; grid-template-columns: 1fr auto; gap: 1rem; align-items: center; }
+.busqueda::backdrop { background: #001f1ac9; }
+.busqueda__titulo { font-size: 1.2rem; font-weight: 800; }
+.busqueda__cerrar { justify-self: end; }
+.busqueda__campo { min-width: 0; width: 100%; border: 1px solid var(--gris); padding: .8rem; border-radius: var(--radio-control); }
+

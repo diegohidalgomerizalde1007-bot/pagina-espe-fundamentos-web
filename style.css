@@ -227,6 +227,38 @@ h3 { font-size: 1.25rem; line-height: 1.35; }
 :is(.sedes__control, .calidad__control):not(:checked) + label .icono:nth-child(2),
 :is(.sedes__control, .calidad__control):checked + label .icono:first-child { display: none; }
 
+/* Franja superpuesta de servicios. */
+.accesos {
+  position: relative;
+  margin-top: -3.2rem;
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  padding: 1rem;
+  border-radius: var(--radio);
+  background: white;
+  box-shadow: var(--sombra);
+}
+.accesos__enlace {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: .8rem;
+  font-size: .9rem;
+  font-weight: 800;
+  padding: .85rem .25rem;
+  line-height: 1.3;
+}
+.accesos__enlace:last-child { grid-column: 1/-1; }
+.accesos__enlace:hover { color: var(--verde); }
+.accesos__enlace .icono { font-size: 1.5rem; color: var(--verde); stroke-width: 1.55; }
+
+/* Cabeceras y cuadrícula común para contenidos editoriales. */
+.seccion { padding-block: var(--seccion); }
+.seccion__cabecera { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .5rem; margin-bottom: 1.75rem; }
+.seccion__titulo { font-size: clamp(1.75rem, 3vw, 2.55rem); display: flex; align-items: center; gap: .9rem; }
+.seccion__titulo::before { content: ""; width: 5px; height: .9em; background: var(--oro); border-radius: 2px; }
+.rejilla { display: grid; gap: var(--aire); }
+
 /* Movimiento decorativo del campus y de las imágenes. Los controles permanecen quietos. */
 @keyframes espe-panel {
   from { opacity: .3; transform: translateY(10px); }

@@ -354,6 +354,43 @@ h3 { font-size: 1.25rem; line-height: 1.35; }
 .perfil__foto { border-radius: 50%; object-fit: cover; object-position: top; margin: 0 auto 1rem; background: var(--nube); }
 .perfil .texto { margin-top: var(--paso); }
 
+/* Pie institucional. La marca y los datos de contacto se mantienen unidos. */
+.pie { background: var(--oscuro); color: white; font-size: .92rem; }
+.pie__interior { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(13rem, 100%), 1fr)); gap: 2rem; padding-block: var(--seccion) 2.5rem; }
+.pie__grupo, .pie__direccion, .pie__identidad { display: flex; align-items: start; flex-direction: column; gap: .6rem; font-style: normal; }
+.pie__marca { background: white; padding: .9rem; border-radius: var(--radio-control); width: min(100%, 14rem); margin-bottom: 1rem; }
+.pie__grupo h2, .pie__identidad h2 { margin-bottom: .5rem; color: var(--oro); font-size: 1.1rem; }
+.pie__direccion { overflow-wrap: anywhere; }
+.pie__extra, .pie__legal { display: flex; flex-wrap: wrap; align-items: center; gap: .9rem 1.5rem; }
+.pie__extra { padding-block: 1rem 1.5rem; }
+.pie__legal { justify-content: space-between; font-size: .85rem; border-top: 1px solid #ffffff4d; padding-block: 1.6rem 5rem; }
+.pie__legal .redes { gap: .6rem; font-weight: 700; flex-wrap: wrap; }
+.pie__legal .icono { width: 1.4rem; height: 1.4rem; }
+.pie__volver, .pie__comparar { color: var(--oro); font-weight: 800; }
+
+/* Atención permanece accesible en pantallas estrechas, con etiqueta al recibir foco. */
+.atencion {
+  position: fixed;
+  z-index: 4;
+  inset: auto 1rem max(1rem, env(safe-area-inset-bottom)) auto;
+  display: flex;
+  align-items: center;
+  gap: .65rem;
+  font-size: .83rem;
+  font-weight: 800;
+  border: 2px solid white;
+  background: var(--bosque);
+  color: white;
+  padding: .8rem;
+  border-radius: 2rem;
+  box-shadow: 0 4px 16px #002b243b;
+}
+.atencion .icono { font-size: 1.15rem; }
+.atencion__texto { display: none; }
+.atencion:is(:hover,:focus-visible) .atencion__texto { display: inline; }
+.atencion:is(:hover,:focus-visible) { text-decoration: none; background: var(--verde); }
+.atencion:focus-visible { outline: 3px solid var(--oro); }
+
 /* ESPE: filtros de carreras y eventos. IA: controles nativos con ancho flexible. */
 .buscador { padding-top: var(--seccion); }
 .filtros {
@@ -399,6 +436,33 @@ h3 { font-size: 1.25rem; line-height: 1.35; }
 .cifras__dato { display: flex; flex-direction: column-reverse; text-align: center; }
 .cifras dd { color: var(--oro); font-size: clamp(2rem, 4vw, 3.3rem); font-weight: 800; margin: 0; letter-spacing: -.04em; }
 .calidad__nota { text-align: center; font-size: .85rem; color: #cee1db; }
+
+/* IA: comparación independiente. El código siempre se puede leer sin desplazamiento lateral. */
+.clase { background: var(--nube); }
+.clase__menu { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 1rem; padding-block: 1rem; font-size: .95rem; }
+.clase__materia { font-size: .8rem; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; color: var(--verde); }
+.clase__titulo { margin-block: .6rem 1rem; font-size: clamp(2rem, 3.5vw, 3.25rem); }
+.ejemplos { margin-block: 2rem; display: grid; gap: var(--aire); }
+.muestra {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+  background: white;
+  box-shadow: var(--sombra);
+  border-top: 5px solid var(--oro);
+  border-radius: var(--radio);
+  padding: clamp(1rem, 2vw, 2rem);
+}
+.muestra--nueva { border-color: var(--verde); }
+.muestra__titulo { display: flex; align-items: center; flex-wrap: wrap; gap: .65rem; justify-content: space-between; font-size: 1.3rem; }
+.muestra__dato { padding: .35rem .75rem; background: var(--nube); border-radius: 1rem; font-size: .95rem; }
+.muestra__codigo { margin: 0; border-radius: .75rem; background: #102d29; padding: 1rem; color: white; white-space: pre-wrap; overflow-wrap: anywhere; font: .9rem/1.6 Consolas, monospace; }
+.muestra__codigo mark { background: var(--oro); color: var(--tinta); }
+.muestra__codigo b { color: #9deacf; }
+.muestra__resultado { border-top: 1px solid var(--linea); padding-top: 1.2rem; }
+.muestra__resultado .seccion__titulo { margin-top: 1rem; }
+.clase__nota { display: grid; gap: .8rem; max-width: 84ch; }
 
 /* Logotipos en escala de grises y cifras de alto contraste. */
 .calidad .seccion { position: relative; }

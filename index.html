@@ -270,6 +270,92 @@
         </div>
       </div>
     </section>
+
+    <!-- ESPE: campos y valores del buscador de carreras. IA: etiquetas visibles y envío nativo. -->
+    <section class="marco buscador" aria-labelledby="estudios">
+      <h2 class="seccion__titulo" id="estudios">¿Qué quieres estudiar?</h2>
+      <!-- AÑADIDO: galería independiente antes del formulario -->
+      <div class="muestra-oferta" role="region"
+           aria-label="Galería de oferta académica" tabindex="0">
+        <!-- RUTA_IMAGEN -->
+        <img src="recursos/oferta-1.webp" alt="Estudiantes de electrónica en clase" loading="lazy">
+        <!-- RUTA_IMAGEN -->
+        <img src="recursos/oferta-2.webp" alt="Práctica de petroquímica" loading="lazy">
+        <!-- RUTA_IMAGEN -->
+        <img src="recursos/oferta-3.webp" alt="Práctica de cuidado animal" loading="lazy">
+        <!-- RUTA_IMAGEN -->
+        <img src="recursos/oferta-4.webp" alt="Estudiantes revisando un motor" loading="lazy">
+        <!-- RUTA_IMAGEN -->
+        <img src="recursos/oferta-5.webp" alt="Medición en una instalación eléctrica" loading="lazy">
+        <!-- RUTA_IMAGEN -->
+        <img src="recursos/oferta-6.webp" alt="Estudiantes de Turismo en clase" loading="lazy">
+      </div>
+      <form action="https://www.espe.edu.ec/hub-carreras/" class="filtros" method="get" aria-label="Buscar carreras">
+          <label class="filtros__campo">Nivel
+            <select class="filtros__control" name="ucarr_tipo">
+              <option value="">Nivel</option>
+              <option value="grado">Grado</option>
+            </select>
+          </label>
+          <label class="filtros__campo">Tipo de programa
+            <select class="filtros__control" name="ucarr_tipo_programa">
+              <option value="">Tipo</option>
+              <option value="ingenieria">Ingeniería</option>
+              <option value="licenciatura">Licenciatura</option>
+              <option value="medico-a">Médico/a</option>
+              <option value="tecnologia">Tecnología</option>
+            </select>
+          </label>
+          <label class="filtros__campo">Modalidad
+            <select class="filtros__control" name="ucarr_modalidad">
+              <option value="">Modalidad</option>
+              <option value="dual">Dual</option>
+              <option value="en-linea">En Línea</option>
+              <option value="presencial">Presencial</option>
+            </select>
+          </label>
+          <label class="filtros__campo">Campus
+            <select class="filtros__control" name="ucarr_sede">
+              <option value="">Campus</option>
+              <option value="campus-latacunga">Campus Latacunga</option>
+              <option value="campus-matriz-sangolqui">Campus Matriz Sangolquí</option>
+              <option value="campus-santo-domingo">Campus Santo Domingo</option>
+              <option value="iasa-i">IASA I</option>
+              <option value="esma">Unidad Académica Especial ESMA</option>
+              <option value="esmena">Unidad Académica Especial ESMENA</option>
+              <option value="esmil">Unidad Académica Especial ESMIL</option>
+              <option value="essuna">Unidad Académica Especial ESSUNA</option>
+              <option value="etfa">Unidad Académica Especial ETFA</option>
+            </select>
+          </label>
+          <button class="boton" type="submit">Buscar</button>
+      </form>
+    </section>
+
+    <!-- Selección de carreras del catálogo institucional. -->
+    <section class="marco seccion" id="carreras">
+      <header class="seccion__cabecera">
+        <h2 class="seccion__titulo">Carreras destacadas</h2>
+        <a class="enlace" href="https://www.espe.edu.ec/hub-carreras/">Carreras de grado <svg class="icono" aria-hidden="true" viewBox="0 0 24 24"><path d="M3 12h18m-7-7 7 7-7 7"/></svg></a>
+      </header>
+      <div class="rejilla">
+        <article class="programa">
+          <svg class="icono" aria-hidden="true" viewBox="0 0 24 24"><path d="M8 6l-6 6 6 6m8-12 6 6-6 6M14 3l-4 18"/></svg>
+          <h3 class="programa__titulo"><a href="https://www.espe.edu.ec/carreras/ingenieria-software/">Ingeniería de Software <svg class="icono" aria-hidden="true" viewBox="0 0 24 24"><path d="M6 18 18 6M7 6h11v11"/></svg></a></h3>
+          <p>Diseña aplicaciones y sistemas informáticos, desde los primeros requisitos hasta las pruebas de calidad.</p>
+        </article>
+        <article class="programa">
+          <svg class="icono" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 5h14v14H5zM9 9h6v6H9zM9 2v3m6-3v3M9 19v3m6-3v3M2 9h3m-3 6h3m14-6h3m-3 6h3"/></svg>
+          <h3 class="programa__titulo"><a href="https://www.espe.edu.ec/carreras/mecatronica/">Mecatrónica <svg class="icono" aria-hidden="true" viewBox="0 0 24 24"><path d="M6 18 18 6M7 6h11v11"/></svg></a></h3>
+          <p>Combina mecánica, electrónica y programación para construir robots y automatizar procesos.</p>
+        </article>
+        <article class="programa">
+          <svg class="icono" aria-hidden="true" viewBox="0 0 24 24"><path d="M9 3h6v6h6v6h-6v6H9v-6H3V9h6Z"/></svg>
+          <h3 class="programa__titulo"><a href="https://www.espe.edu.ec/carreras/medicina/">Medicina <svg class="icono" aria-hidden="true" viewBox="0 0 24 24"><path d="M6 18 18 6M7 6h11v11"/></svg></a></h3>
+          <p>Estudia el cuerpo humano y desarrolla habilidades clínicas para prevenir, diagnosticar y tratar enfermedades.</p>
+        </article>
+      </div>
+    </section>
   </main>
 </body>
 </html>

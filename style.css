@@ -339,6 +339,10 @@ h3 { font-size: 1.25rem; line-height: 1.35; }
 .programa__titulo { margin-block: 1.25rem .65rem; }
 .programa__titulo .icono { width: 1em; }
 
+/* Carreras y modalidades. */
+.programa { background: var(--bosque); color: white; }
+.programa > .icono { color: var(--oro); font-size: 2rem; stroke-width: 1.5; }
+.programa__titulo { font-size: 1.4rem; }
 /* ESPE: filtros de carreras y eventos. IA: controles nativos con ancho flexible. */
 .buscador { padding-top: var(--seccion); }
 .filtros {
@@ -482,4 +486,30 @@ h3 { font-size: 1.25rem; line-height: 1.35; }
   from { opacity: .65; }
   to   { opacity: 1; }
 }
+
+/* AÑADIDO: fila diagonal con desplazamiento horizontal en móvil. */
+.muestra-oferta {
+  display: flex;
+  overflow-x: auto;
+  gap: .4rem;
+  margin-top: var(--aire);
+}
+
+.muestra-oferta img {
+  --corte: 1.8rem;
+  flex: 1 0 10rem;
+  min-width: 0;
+  width: 10rem;
+  height: clamp(12rem, 21vw, 18rem);
+  object-fit: cover;
+  clip-path: polygon(
+    var(--izq, var(--corte)) 0, 100% 0,
+    calc(100% - var(--der, var(--corte))) 100%, 0 100%
+  );
+}
+
+/* AÑADIDO: encaje de las diagonales y extremos rectos. */
+.muestra-oferta img + img { margin-left: calc(-1 * var(--corte)); }
+.muestra-oferta img:first-child { --izq: 0px; }
+.muestra-oferta img:last-child { --der: 0px; }
 

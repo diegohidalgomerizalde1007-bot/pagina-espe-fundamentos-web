@@ -304,6 +304,14 @@ h3 { font-size: 1.25rem; line-height: 1.35; }
 .galeria__opcion:focus-visible { z-index: 1; }
 #noticias { padding-top: 0; }
 
+/* Noticias. El enlace queda alineado abajo aunque varíe la longitud del título. */
+.noticia { display: flex; flex-direction: column; align-items: start; gap: .85rem; }
+.noticia__foto { width: 100%; aspect-ratio: 1.72; object-fit: cover; border-radius: var(--radio); }
+.noticia__datos { display: flex; gap: 1rem; align-items: center; color: var(--gris); font-size: .85rem; margin-top: .4rem; }
+.noticia__categoria { color: var(--bosque); background: #e3f4eb; padding: .25rem .75rem; font-weight: 800; border-radius: 2rem; }
+.noticia__titulo { font-size: 1.35rem; }
+.noticia .enlace { margin-top: auto; }
+
 /* Movimiento decorativo del campus y de las imágenes. Los controles permanecen quietos. */
 @keyframes espe-panel {
   from { opacity: .3; transform: translateY(10px); }

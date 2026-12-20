@@ -171,6 +171,284 @@
         </a>
       </nav>
     </section>
+
+    <!-- ESPE: titulares, fechas, imágenes y enlaces del 17 de diciembre de 2026. IA: categorías temáticas y resúmenes. -->
+    <section class="marco seccion" id="noticias">
+      <header class="seccion__cabecera">
+        <h2 class="seccion__titulo">Noticias</h2>
+        <a class="enlace" href="https://www.espe.edu.ec/hub-noticias/">Ver todas las noticias <svg class="icono" aria-hidden="true" viewBox="0 0 24 24"><path d="M3 12h18m-7-7 7 7-7 7"/></svg></a>
+      </header>
+      <div class="rejilla">
+        <article class="noticia">
+          <img class="noticia__foto" src="recursos/cooperacion.webp" loading="lazy" alt="Representantes de la ESPE y Yachay junto a un mural">
+          <p class="noticia__datos"><span class="noticia__categoria">Cooperación</span> <time datetime="2026-12-17">17 dic 2026</time></p>
+          <h3 class="noticia__titulo">Fortalezcamos la cooperación académica, científica y tecnológica</h3>
+          <p class="texto">La ESPE y Yachay exploran nuevas vías de colaboración en docencia e investigación.</p>
+          <a class="enlace" href="https://www.espe.edu.ec/noticias/fortalezcamos-la-cooperacion-academica-cientifica-y-tecnologica/" aria-label="Leer más sobre cooperación">Leer más <svg class="icono" aria-hidden="true" viewBox="0 0 24 24"><path d="M3 12h18m-7-7 7 7-7 7"/></svg></a>
+        </article>
+        <article class="noticia">
+          <img class="noticia__foto" src="recursos/digital.webp" loading="lazy" alt="Presentación de la agenda educativa digital en un auditorio">
+          <p class="noticia__datos"><span class="noticia__categoria">Educación</span> <time datetime="2026-12-17">17 dic 2026</time></p>
+          <h3 class="noticia__titulo">La transformación digital impulsa nuevas oportunidades para la educación en Ecuador</h3>
+          <p class="texto">La Agenda Educativa Digital 2026–2030 traza el camino para integrar tecnología y aprendizaje.</p>
+          <a class="enlace" href="https://www.espe.edu.ec/noticias/la-transformacion-digital-impulsa-nuevas-oportunidades-para-la-educacion-en-ecuador/" aria-label="Leer más sobre educación">Leer más <svg class="icono" aria-hidden="true" viewBox="0 0 24 24"><path d="M3 12h18m-7-7 7 7-7 7"/></svg></a>
+        </article>
+        <article class="noticia">
+          <img class="noticia__foto" src="recursos/medicina.webp" loading="lazy" alt="Grupo de estudiantes frente a un simulador clínico en el laboratorio">
+          <p class="noticia__datos"><span class="noticia__categoria">Salud</span> <time datetime="2026-12-17">17 dic 2026</time></p>
+          <h3 class="noticia__titulo">La enseñanza de la medicina se fortalece con innovación y aprendizaje práctico</h3>
+          <p class="texto">La simulación clínica permite ensayar procedimientos médicos en un entorno controlado.</p>
+          <a class="enlace" href="https://www.espe.edu.ec/noticias/la-ensenanza-de-la-medicina-se-fortalece-con-innovacion-y-aprendizaje-practico/" aria-label="Leer más sobre salud">Leer más <svg class="icono" aria-hidden="true" viewBox="0 0 24 24"><path d="M3 12h18m-7-7 7 7-7 7"/></svg></a>
+        </article>
+      </div>
+    </section>
+
+    <!-- ESPE: fechas, lugares y títulos de los encuentros. IA: formulario GET y tarjetas con descripciones breves. -->
+    <section class="agenda" id="eventos">
+      <div class="marco seccion">
+        <header class="seccion__cabecera">
+        <h2 class="seccion__titulo">Eventos</h2>
+        <a class="enlace" href="https://www.espe.edu.ec/hub-eventos/">Ver todos los eventos <svg class="icono" aria-hidden="true" viewBox="0 0 24 24"><path d="M3 12h18m-7-7 7 7-7 7"/></svg></a>
+      </header>
+        <p class="texto">Revisa todas las actividades que ofrece la ESPE para distintos tipos de público.</p>
+        <form class="filtros filtros--agenda" action="https://www.espe.edu.ec/hub-eventos/" method="get" aria-label="Buscar eventos">
+          <label class="filtros__campo">Buscar eventos
+            <input class="filtros__control" type="search" name="evp_buscar" placeholder="Nombre del evento">
+          </label>
+          <label class="filtros__campo">Tipo de evento
+            <select class="filtros__control" name="evp_cat">
+              <option value="">Todos los tipos</option>
+              <option value="congreso">Congreso</option>
+              <option value="convocatoria">Convocatoria</option>
+              <option value="encuentro">Encuentro</option>
+              <option value="feria">Feria</option>
+              <option value="seminario">Seminario</option>
+            </select>
+          </label>
+          <label class="filtros__campo">Sede del evento
+            <select class="filtros__control" name="evp_sede">
+              <option value="">Todas las sedes</option>
+              <option value="campus-latacunga">Campus Latacunga</option>
+              <option value="campus-matriz-sangolqui">Campus Matriz Sangolquí</option>
+              <option value="campus-santo-domingo">Campus Santo Domingo</option>
+              <option value="iasa-i">IASA I</option>
+              <option value="esma">Unidad Académica Especial ESMA</option>
+              <option value="esmena">Unidad Académica Especial ESMENA</option>
+              <option value="esmil">Unidad Académica Especial ESMIL</option>
+              <option value="essuna">Unidad Académica Especial ESSUNA</option>
+              <option value="etfa">Unidad Académica Especial ETFA</option>
+            </select>
+          </label>
+          <button class="boton" type="submit">Buscar</button>
+        </form>
+        <div class="agenda__lista">
+          <article class="evento evento--destacado">
+            <span class="evento__etiqueta evento__etiqueta--destacada">Destacado</span>
+            <img class="evento__imagen" src="recursos/novena_navidad_espe_prueba-1024x472.webp" alt="Cartel de la Novena Navideña de la ESPE" width="1024" height="472" loading="lazy">
+            <p class="evento__periodo"><time datetime="2026-12-11">11</time> al <time datetime="2026-12-22">22 de diciembre de 2026</time></p>
+            <h3 class="evento__titulo">Novena Navideña</h3>
+            <p class="evento__lugar"><svg class="icono" aria-hidden="true" viewBox="0 0 24 24"><path d="M20 10q0 5-8 12-8-7-8-12a8 8 0 1 1 16 0ZM15 10a3 3 0 1 1-6 0 3 3 0 1 1 6 0Z"/></svg> Patera de la Universidad</p>
+            <p class="texto">La ESPE invita a la comunidad universitaria a compartir la novena en el campus.</p>
+            <a class="enlace" href="https://www.espe.edu.ec/eventos/novena-navidena/" aria-label="Ver detalles de la Novena Navideña">Ver detalles <svg class="icono" aria-hidden="true" viewBox="0 0 24 24"><path d="M3 12h18m-7-7 7 7-7 7"/></svg></a>
+          </article>
+          <article class="evento">
+            <time class="evento__fecha" datetime="2026-12-23">23 <span class="evento__mes">Dic</span></time>
+            <span class="evento__etiqueta">Encuentro</span>
+            <h3 class="evento__titulo">Misa Navideña</h3>
+            <time class="evento__hora" datetime="2026-12-23T09:00">23 de diciembre de 2026 · 09:00</time>
+            <p class="evento__lugar"><svg class="icono" aria-hidden="true" viewBox="0 0 24 24"><path d="M20 10q0 5-8 12-8-7-8-12a8 8 0 1 1 16 0ZM15 10a3 3 0 1 1-6 0 3 3 0 1 1 6 0Z"/></svg> Coliseo Grad. Miguel Iturralde</p>
+            <a class="enlace" href="https://www.espe.edu.ec/eventos/misa-navidena/" aria-label="Ver detalles de Misa Navideña">Ver detalles <svg class="icono" aria-hidden="true" viewBox="0 0 24 24"><path d="M3 12h18m-7-7 7 7-7 7"/></svg></a>
+          </article>
+          <article class="evento">
+            <time class="evento__fecha" datetime="2026-12-23">23 <span class="evento__mes">Dic</span></time>
+            <span class="evento__etiqueta">Encuentro</span>
+            <h3 class="evento__titulo">Pase del niño</h3>
+            <time class="evento__hora" datetime="2026-12-23T10:00">23 de diciembre de 2026 · 10:00</time>
+            <p class="evento__lugar"><svg class="icono" aria-hidden="true" viewBox="0 0 24 24"><path d="M20 10q0 5-8 12-8-7-8-12a8 8 0 1 1 16 0ZM15 10a3 3 0 1 1-6 0 3 3 0 1 1 6 0Z"/></svg> Coliseo Grad. Miguel Iturralde</p>
+            <a class="enlace" href="https://www.espe.edu.ec/eventos/pase-del-nino/" aria-label="Ver detalles de Pase del niño">Ver detalles <svg class="icono" aria-hidden="true" viewBox="0 0 24 24"><path d="M3 12h18m-7-7 7 7-7 7"/></svg></a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ESPE: campos y valores del buscador de carreras. IA: etiquetas visibles y envío nativo. -->
+    <section class="marco buscador" aria-labelledby="estudios">
+      <h2 class="seccion__titulo" id="estudios">¿Qué quieres estudiar?</h2>
+      <!-- AÑADIDO: galería independiente antes del formulario -->
+      <div class="muestra-oferta" role="region"
+           aria-label="Galería de oferta académica" tabindex="0">
+        <!-- RUTA_IMAGEN -->
+        <img src="recursos/oferta-1.webp" alt="Estudiantes de electrónica en clase" loading="lazy">
+        <!-- RUTA_IMAGEN -->
+        <img src="recursos/oferta-2.webp" alt="Práctica de petroquímica" loading="lazy">
+        <!-- RUTA_IMAGEN -->
+        <img src="recursos/oferta-3.webp" alt="Práctica de cuidado animal" loading="lazy">
+        <!-- RUTA_IMAGEN -->
+        <img src="recursos/oferta-4.webp" alt="Estudiantes revisando un motor" loading="lazy">
+        <!-- RUTA_IMAGEN -->
+        <img src="recursos/oferta-5.webp" alt="Medición en una instalación eléctrica" loading="lazy">
+        <!-- RUTA_IMAGEN -->
+        <img src="recursos/oferta-6.webp" alt="Estudiantes de Turismo en clase" loading="lazy">
+      </div>
+      <form action="https://www.espe.edu.ec/hub-carreras/" class="filtros" method="get" aria-label="Buscar carreras">
+          <label class="filtros__campo">Nivel
+            <select class="filtros__control" name="ucarr_tipo">
+              <option value="">Nivel</option>
+              <option value="grado">Grado</option>
+            </select>
+          </label>
+          <label class="filtros__campo">Tipo de programa
+            <select class="filtros__control" name="ucarr_tipo_programa">
+              <option value="">Tipo</option>
+              <option value="ingenieria">Ingeniería</option>
+              <option value="licenciatura">Licenciatura</option>
+              <option value="medico-a">Médico/a</option>
+              <option value="tecnologia">Tecnología</option>
+            </select>
+          </label>
+          <label class="filtros__campo">Modalidad
+            <select class="filtros__control" name="ucarr_modalidad">
+              <option value="">Modalidad</option>
+              <option value="dual">Dual</option>
+              <option value="en-linea">En Línea</option>
+              <option value="presencial">Presencial</option>
+            </select>
+          </label>
+          <label class="filtros__campo">Campus
+            <select class="filtros__control" name="ucarr_sede">
+              <option value="">Campus</option>
+              <option value="campus-latacunga">Campus Latacunga</option>
+              <option value="campus-matriz-sangolqui">Campus Matriz Sangolquí</option>
+              <option value="campus-santo-domingo">Campus Santo Domingo</option>
+              <option value="iasa-i">IASA I</option>
+              <option value="esma">Unidad Académica Especial ESMA</option>
+              <option value="esmena">Unidad Académica Especial ESMENA</option>
+              <option value="esmil">Unidad Académica Especial ESMIL</option>
+              <option value="essuna">Unidad Académica Especial ESSUNA</option>
+              <option value="etfa">Unidad Académica Especial ETFA</option>
+            </select>
+          </label>
+          <button class="boton" type="submit">Buscar</button>
+      </form>
+    </section>
+
+    <!-- Selección de carreras del catálogo institucional. -->
+    <section class="marco seccion" id="carreras">
+      <header class="seccion__cabecera">
+        <h2 class="seccion__titulo">Carreras destacadas</h2>
+        <a class="enlace" href="https://www.espe.edu.ec/hub-carreras/">Carreras de grado <svg class="icono" aria-hidden="true" viewBox="0 0 24 24"><path d="M3 12h18m-7-7 7 7-7 7"/></svg></a>
+      </header>
+      <div class="rejilla">
+        <article class="programa">
+          <svg class="icono" aria-hidden="true" viewBox="0 0 24 24"><path d="M8 6l-6 6 6 6m8-12 6 6-6 6M14 3l-4 18"/></svg>
+          <h3 class="programa__titulo"><a href="https://www.espe.edu.ec/carreras/ingenieria-software/">Ingeniería de Software <svg class="icono" aria-hidden="true" viewBox="0 0 24 24"><path d="M6 18 18 6M7 6h11v11"/></svg></a></h3>
+          <p>Diseña aplicaciones y sistemas informáticos, desde los primeros requisitos hasta las pruebas de calidad.</p>
+        </article>
+        <article class="programa">
+          <svg class="icono" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 5h14v14H5zM9 9h6v6H9zM9 2v3m6-3v3M9 19v3m6-3v3M2 9h3m-3 6h3m14-6h3m-3 6h3"/></svg>
+          <h3 class="programa__titulo"><a href="https://www.espe.edu.ec/carreras/mecatronica/">Mecatrónica <svg class="icono" aria-hidden="true" viewBox="0 0 24 24"><path d="M6 18 18 6M7 6h11v11"/></svg></a></h3>
+          <p>Combina mecánica, electrónica y programación para construir robots y automatizar procesos.</p>
+        </article>
+        <article class="programa">
+          <svg class="icono" aria-hidden="true" viewBox="0 0 24 24"><path d="M9 3h6v6h6v6h-6v6H9v-6H3V9h6Z"/></svg>
+          <h3 class="programa__titulo"><a href="https://www.espe.edu.ec/carreras/medicina/">Medicina <svg class="icono" aria-hidden="true" viewBox="0 0 24 24"><path d="M6 18 18 6M7 6h11v11"/></svg></a></h3>
+          <p>Estudia el cuerpo humano y desarrolla habilidades clínicas para prevenir, diagnosticar y tratar enfermedades.</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- ESPE: las tres áreas del bloque de investigación. IA: rejilla sin carrusel ni dependencias. -->
+    <section class="marco investigacion" id="investigacion">
+      <h2 class="seccion__titulo">Investigación e Innovación</h2>
+      <p class="texto">Generamos conocimiento que transforma la sociedad ecuatoriana y la región.</p>
+      <div class="rejilla">
+        <article class="linea">
+          <!-- RUTA_IMAGEN -->
+          <img class="linea__foto" src="recursos/investigacion-1.webp"
+               alt="Edificio de investigación con fachada de vidrio" loading="lazy">
+          <h3>Portal de investigación</h3>
+          <p class="texto">Impulsamos la investigación científica y desarrollo tecnológico en áreas estratégicas</p>
+          <a class="enlace" href="https://www.espe.edu.ec/portal-investigacion-e-innovacion/">Ver portal de investigación <span aria-hidden="true">↗</span></a>
+        </article>
+        <article class="linea">
+          <!-- RUTA_IMAGEN -->
+          <img class="linea__foto" src="recursos/investigacion-2.webp"
+               alt="Militar ante las pantallas de control" loading="lazy">
+          <h3>Grupos de investigación</h3>
+          <p class="texto">Grupos de excelencia en sistemas inteligentes, geodinámica interna y externa y más…</p>
+          <a class="enlace" href="https://www.espe.edu.ec/grupos-de-investigacion/#grupos-de-investigacion">Ver grupos de investigación <span aria-hidden="true">↗</span></a>
+        </article>
+        <article class="linea">
+          <!-- RUTA_IMAGEN -->
+          <img class="linea__foto" src="recursos/investigacion-3.webp"
+               alt="Científica con guantes usando una pipeta en el laboratorio" loading="lazy">
+          <h3>Proyectos de investigación</h3>
+          <p class="texto">Más de 200 proyectos activos en áreas de tecnología, ciencias de la vida y seguridad.</p>
+          <a class="enlace" href="https://www.espe.edu.ec/proyectos-por-departamentos/">Ver proyectos por departamento <span aria-hidden="true">↗</span></a>
+        </article>
+      </div>
+    </section>
+
+    <!-- IA: resumen institucional con acceso a las tres sedes de ESPE. -->
+    <section class="universidad" id="universidad">
+      <img class="universidad__foto" loading="lazy" src="recursos/campus.webp" alt="Vista aérea de los edificios, jardines y vías de acceso de la matriz en Sangolquí" width="1600" height="900">
+      <div class="universidad__contenido">
+        <h2 class="seccion__titulo">La Universidad</h2>
+        <p>La Universidad de las Fuerzas Armadas ESPE reúne a estudiantes, docentes e investigadores en tres sedes de Ecuador. Conoce los programas y servicios de cada campus.</p>
+        <nav class="universidad__sedes" aria-label="Información de las sedes">
+          <a href="https://www.espe.edu.ec/matriz-sangolqui/">Sangolquí</a>
+          <a href="https://www.espe.edu.ec/sede-latacunga/">Latacunga</a>
+          <a href="https://www.espe.edu.ec/sede-santo-domingo/">Santo Domingo</a>
+        </nav>
+        <a class="enlace" href="https://www.espe.edu.ec/historia/">Historia de la ESPE <svg class="icono" aria-hidden="true" viewBox="0 0 24 24"><path d="M3 12h18m-7-7 7 7-7 7"/></svg></a>
+      </div>
+    </section>
+
+    <!-- ESPE: nombres, títulos y testimonios originales. IA: desplegables nativos para leer cada historia. -->
+    <section class="marco seccion" id="alumni">
+      <header class="seccion__cabecera">
+        <h2 class="seccion__titulo">Historias de éxito Alumni ESPE</h2>
+        <a class="enlace" href="https://www.espe.edu.ec/alumni/">Comunidad Alumni <svg class="icono" aria-hidden="true" viewBox="0 0 24 24"><path d="M3 12h18m-7-7 7 7-7 7"/></svg></a>
+      </header>
+      <div class="rejilla rejilla--perfiles">
+        <article class="perfil">
+          <img class="perfil__foto" src="recursos/diego.webp" alt="Retrato de Diego Méndez" loading="lazy" width="96" height="96">
+          <h3>Diego Méndez</h3>
+          <p class="texto">PhD. en Tecnología con especialización en Ciberseguridad</p>
+          <details class="perfil__historia">
+            <summary>Leer testimonio<span class="oculto"> de Diego Méndez</span></summary>
+            <blockquote>Mi formación en la ESPE fue el motor para alcanzar metas globales en ciberseguridad. Hoy, como Científico Investigador Senior en Factory Mutual, aplico mi doctorado de Purdue para proteger infraestructuras críticas en entornos industriales complejos. La innovación y la seguridad son los pilares de la industria del futuro.</blockquote>
+          </details>
+        </article>
+        <article class="perfil">
+          <img class="perfil__foto" src="recursos/jessenia.webp" alt="Retrato de Jessenia López" loading="lazy" width="96" height="96">
+          <h3>Jessenia López</h3>
+          <p class="texto">Ingeniera Petroquímica</p>
+          <details class="perfil__historia">
+            <summary>Leer testimonio<span class="oculto"> de Jessenia López</span></summary>
+            <blockquote>Estudiar en una universidad de excelencia como la ESPE me permitió consolidar una base sólida para afrontar retos profesionales. Los sueños que se cumplen son la llave de nuestra libertad; se alcanzan gracias a la perseverancia y la resiliencia que convierten obstáculos en oportunidades.</blockquote>
+          </details>
+        </article>
+        <article class="perfil">
+          <img class="perfil__foto" src="recursos/viviana.webp" alt="Retrato de Viviana Cristina Párraga Villamar" loading="lazy" width="96" height="96">
+          <h3>Viviana Cristina Párraga Villamar</h3>
+          <p class="texto">Magíster en Gestión de Sistemas de Información</p>
+          <details class="perfil__historia">
+            <summary>Leer testimonio<span class="oculto"> de Viviana Cristina Párraga Villamar</span></summary>
+            <blockquote>Mi paso por la ESPE consolidó mi visión sobre el valor estratégico de los datos. Hoy, como docente e investigadora, aplicó Machine Learning para resolver problemas reales, convencida de que educar no es sólo compartir conocimiento, sino encender la chispa para transformar el futuro.</blockquote>
+          </details>
+        </article>
+        <article class="perfil">
+          <img class="perfil__foto" src="recursos/alejandro.webp" alt="Retrato de Alejandro Olmedo Velarde" loading="lazy" width="96" height="96">
+          <h3>Alejandro Olmedo Velarde</h3>
+          <p class="texto">Ing. en Biotecnología</p>
+          <details class="perfil__historia">
+            <summary>Leer testimonio<span class="oculto"> de Alejandro Olmedo Velarde</span></summary>
+            <blockquote>La ESPE me dio bases sólidas para mi doctorado en la U. de Hawái y posdoctorado en Cornell. Hoy, como Profesor en Iowa State University, lidero investigaciones clave en biotecnología agrícola para proteger la producción. El trabajo en equipo es fundamental para acelerar la ciencia.</blockquote>
+          </details>
+        </article>
+      </div>
+    </section>
   </main>
 </body>
 </html>

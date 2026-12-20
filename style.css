@@ -143,3 +143,118 @@ h3 { font-size: 1.25rem; line-height: 1.35; }
 .busqueda__cerrar { justify-self: end; }
 .busqueda__campo { min-width: 0; width: 100%; border: 1px solid var(--gris); padding: .8rem; border-radius: var(--radio-control); }
 
+/* Fondo decorativo. Se conserva una foto por debajo del video en cada sede. */
+.portada {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  color: white;
+  background: var(--oscuro);
+}
+.portada::before, .sedes__foto, .sedes__video {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  pointer-events: none;
+}
+.portada::before {
+  content: "";
+  z-index: -1;
+  background: linear-gradient(90deg, #002e27ed, #002f2990), linear-gradient(0deg, #00221ee0, transparent 45%);
+}
+.sedes__foto { z-index: -3; }
+.sedes__video { z-index: -2; display: none; }
+.portada__interior { padding-block: 3.6rem 5.75rem; }
+.portada__antetitulo {
+  display: flex;
+  align-items: center;
+  gap: .9rem;
+  text-transform: uppercase;
+  letter-spacing: .14em;
+  font-size: clamp(.72rem, 1vw, .9rem);
+  line-height: 1.6;
+  font-weight: 700;
+}
+.portada__antetitulo::before { content: ""; flex: none; width: 2.5rem; height: 3px; background: var(--oro); }
+.portada__titulo {
+  text-transform: uppercase;
+  font-size: clamp(2.24rem, 12.1vw, 4.8rem);
+  line-height: 1.01;
+  letter-spacing: -.04em;
+}
+.portada__acciones { display: flex; flex-wrap: wrap; align-items: center; gap: .9rem 1.45rem; margin-top: 2rem; }
+.portada__tour { min-height: 3.2rem; padding-inline: 1.15rem; border: 1px solid #fff9; border-radius: var(--radio-control); background: #001b163b; }
+.portada__tour .icono { font-size: 1.22rem; stroke-width: 1.55; }
+.portada__tour:hover { background: #002b24b8; text-decoration: none; }
+
+/* Los radios forman un selector cíclico. El panel activo precede visualmente a los controles. */
+.sedes { display: flex; align-items: center; gap: .4rem; margin-top: 1.15rem; flex-wrap: wrap; }
+.sedes__panel { order: -1; flex-basis: 100%; margin-bottom: 2rem; }
+.sedes__radio {
+  appearance: none;
+  width: 1.5rem;
+  height: 2.75rem;
+  background: linear-gradient(#ffffffad 0 0) center / 100% 4px no-repeat;
+  margin: 0;
+  cursor: pointer;
+}
+.sedes__radio:checked { background-image: linear-gradient(var(--oro) 0 0); }
+.sedes__vista { display: none; }
+.sedes__radio:checked + .sedes__vista { display: contents; }
+.sedes__pasos { display: flex; align-items: center; gap: .6rem; margin-left: auto; order: 2; }
+.sedes__indice { font-weight: 800; letter-spacing: .08em; font-size: .87rem; }
+.sedes__indice span { font-weight: 500; font-size: .78rem; }
+.sedes__flecha, .sedes__alternar, .calidad__pausa {
+  display: grid;
+  place-items: center;
+  width: 2.6rem;
+  height: 2.6rem;
+  border: 1px solid #ffffffbf;
+  border-radius: 50%;
+  cursor: pointer;
+  background: #001d1940;
+}
+.sedes__alternar, .calidad__pausa { display: none; }
+.sedes__alternar { margin-left: .4rem; width: 2.1rem; height: 2.1rem; font-size: .8rem; }
+.sedes__flecha:hover, .sedes__alternar:hover { background: white; color: var(--bosque); }
+:is(.sedes__control, .calidad__control):focus-visible + label {
+  outline: 3px solid #184aac;
+  outline-offset: 2px;
+  box-shadow: 0 0 0 6px white;
+}
+:is(.sedes__control, .calidad__control):not(:checked) + label .icono:nth-child(2),
+:is(.sedes__control, .calidad__control):checked + label .icono:first-child { display: none; }
+
+/* Movimiento decorativo del campus y de las imágenes. Los controles permanecen quietos. */
+@keyframes espe-panel {
+  from { opacity: .3; transform: translateY(10px); }
+  to { opacity: 1; transform: none; }
+}
+@media screen and (prefers-reduced-motion: no-preference) {
+  .sedes__alternar, .calidad__pausa { display: grid; }
+  .sedes:not(:has(.sedes__control:checked)) .sedes__video {
+    display: block;
+    animation: espe-foto .55s ease-out;
+  }
+  .sedes__panel { animation: espe-panel .45s ease-out; }
+  .calidad__control:checked ~ .calidad__sellos .calidad__pista { animation-play-state: paused; }
+  .galeria__foto, .galeria__nombre, .galeria__nombre .icono, .atencion, .portada__tour {
+    transition: transform .32s ease-out, filter .32s ease-out, background-color var(--ritmo);
+  }
+  .galeria__opcion:is(:hover,:focus-visible) .galeria__foto { filter: brightness(1.14) saturate(1.15); }
+  .galeria__opcion:is(:hover,:focus-visible) .galeria__nombre { transform: translateY(-.55rem); }
+  .galeria__opcion:is(:hover,:focus-visible) .icono { transform: translate(4px,-3px); }
+  .atencion:hover { transform: translateY(-2px); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .sedes__control, .calidad__control { display: none; }
+}
+
+/* 14. Fundido de la fotografía al seleccionar otra sede. */
+@keyframes espe-foto {
+  from { opacity: .65; }
+  to   { opacity: 1; }
+}
+

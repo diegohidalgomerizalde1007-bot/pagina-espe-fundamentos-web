@@ -58,6 +58,76 @@
   </header>
 
   <main id="contenido">
+    <!-- La selección nativa conecta cada sede con su video, fotografía y enlaces. -->
+    <section class="portada" aria-label="Presentación y sedes">
+      <div class="marco portada__interior">
+        <h1 class="portada__antetitulo">Universidad de las Fuerzas Armadas ESPE</h1>
+        <div class="sedes" role="group" aria-label="Selecciona una sede con las flechas del teclado">
+          <input class="sedes__radio" type="radio" name="campus" id="sede-0" aria-label="Sede Santo Domingo" checked>
+          <div class="sedes__vista">
+            <img class="sedes__foto" src="recursos/santo-domingo.webp" alt="Vista aérea de Sede Santo Domingo" fetchpriority="high">
+            <video class="sedes__video" autoplay loop muted playsinline poster="recursos/santo-domingo.webp" aria-hidden="true" tabindex="-1">
+              <source src="recursos/Santo-domingo.mp4" type="video/mp4" media="(prefers-reduced-motion: no-preference)">
+            </video>
+            <div class="sedes__panel">
+              <h2 class="portada__titulo">Sede Santo<br>Domingo</h2>
+              <div class="portada__acciones">
+                <a class="boton boton--principal" href="https://www.espe.edu.ec/sede-santo-domingo/">Explorar sede <svg class="icono" aria-hidden="true" viewBox="0 0 24 24"><path d="M3 12h18m-7-7 7 7-7 7"/></svg></a>
+                <a class="portada__tour" href="https://tour360.espe.edu.ec/sedes"><svg class="icono" aria-hidden="true" viewBox="0 0 24 24"><path d="M22 12a10 10 0 1 1-20 0 10 10 0 1 1 20 0ZM10 8l6 4-6 4Z"/></svg> Tour virtual 360°</a>
+              </div>
+            </div>
+            <div class="sedes__pasos" aria-hidden="true">
+              <span class="sedes__indice">01 <span>/ 03</span></span>
+              <label class="sedes__flecha" for="sede-2" title="Sede anterior"><svg class="icono" aria-hidden="true" viewBox="0 0 24 24"><path d="M21 12H3m7-7-7 7 7 7"/></svg></label>
+              <label class="sedes__flecha" for="sede-1" title="Sede siguiente"><svg class="icono" aria-hidden="true" viewBox="0 0 24 24"><path d="M3 12h18m-7-7 7 7-7 7"/></svg></label>
+            </div>
+          </div>
+          <input class="sedes__radio" type="radio" name="campus" id="sede-1" aria-label="Matriz Sangolquí">
+          <div class="sedes__vista">
+            <img class="sedes__foto" src="recursos/sangolqui.webp" alt="Vista aérea de Matriz Sangolquí">
+            <video class="sedes__video" autoplay loop muted playsinline poster="recursos/sangolqui.webp" aria-hidden="true" tabindex="-1">
+              <source src="recursos/Matriz-Banner.mp4" type="video/mp4" media="(prefers-reduced-motion: no-preference)">
+            </video>
+            <div class="sedes__panel">
+              <h2 class="portada__titulo">Matriz<br>Sangolquí</h2>
+              <div class="portada__acciones">
+                <a class="boton boton--principal" href="https://www.espe.edu.ec/matriz-sangolqui/">Explorar matriz <svg class="icono" aria-hidden="true" viewBox="0 0 24 24"><path d="M3 12h18m-7-7 7 7-7 7"/></svg></a>
+                <a class="portada__tour" href="https://tour360.espe.edu.ec/sedes"><svg class="icono" aria-hidden="true" viewBox="0 0 24 24"><path d="M22 12a10 10 0 1 1-20 0 10 10 0 1 1 20 0ZM10 8l6 4-6 4Z"/></svg> Tour virtual 360°</a>
+              </div>
+            </div>
+            <div class="sedes__pasos" aria-hidden="true">
+              <span class="sedes__indice">02 <span>/ 03</span></span>
+              <label class="sedes__flecha" for="sede-0" title="Sede anterior"><svg class="icono" aria-hidden="true" viewBox="0 0 24 24"><path d="M21 12H3m7-7-7 7 7 7"/></svg></label>
+              <label class="sedes__flecha" for="sede-2" title="Sede siguiente"><svg class="icono" aria-hidden="true" viewBox="0 0 24 24"><path d="M3 12h18m-7-7 7 7-7 7"/></svg></label>
+            </div>
+          </div>
+          <input class="sedes__radio" type="radio" name="campus" id="sede-2" aria-label="Sede Latacunga">
+          <div class="sedes__vista">
+            <img class="sedes__foto" src="recursos/latacunga.webp" alt="Vista aérea de Sede Latacunga">
+            <video class="sedes__video" autoplay loop muted playsinline poster="recursos/latacunga.webp" aria-hidden="true" tabindex="-1">
+              <source src="recursos/Espe-Latacunga-Banner.webm" type="video/webm" media="(prefers-reduced-motion: no-preference)">
+            </video>
+            <div class="sedes__panel">
+              <h2 class="portada__titulo">Sede<br>Latacunga</h2>
+              <div class="portada__acciones">
+                <a class="boton boton--principal" href="https://www.espe.edu.ec/sede-latacunga/">Explorar sede <svg class="icono" aria-hidden="true" viewBox="0 0 24 24"><path d="M3 12h18m-7-7 7 7-7 7"/></svg></a>
+                <a class="portada__tour" href="https://tour360.espe.edu.ec/sedes"><svg class="icono" aria-hidden="true" viewBox="0 0 24 24"><path d="M22 12a10 10 0 1 1-20 0 10 10 0 1 1 20 0ZM10 8l6 4-6 4Z"/></svg> Tour virtual 360°</a>
+              </div>
+            </div>
+            <div class="sedes__pasos" aria-hidden="true">
+              <span class="sedes__indice">03 <span>/ 03</span></span>
+              <label class="sedes__flecha" for="sede-1" title="Sede anterior"><svg class="icono" aria-hidden="true" viewBox="0 0 24 24"><path d="M21 12H3m7-7-7 7 7 7"/></svg></label>
+              <label class="sedes__flecha" for="sede-0" title="Sede siguiente"><svg class="icono" aria-hidden="true" viewBox="0 0 24 24"><path d="M3 12h18m-7-7 7 7-7 7"/></svg></label>
+            </div>
+          </div>
+          <!-- Permite cambiar a foto, sin modificar el estado de reproducción del archivo. -->
+          <input type="checkbox" class="sedes__control oculto" id="imagen-fija">
+          <label class="sedes__alternar" for="imagen-fija" title="Alternar video y foto">
+            <svg class="icono" aria-hidden="true" viewBox="0 0 24 24"><path d="M8 5v14M16 5v14"/></svg><svg class="icono" aria-hidden="true" viewBox="0 0 24 24"><path d="m7 4 12 8-12 8z"/></svg><span class="oculto">Usar imagen fija en lugar del video</span>
+          </label>
+        </div>
+      </div>
+    </section>
   </main>
 </body>
 </html>

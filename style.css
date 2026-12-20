@@ -329,6 +329,93 @@ h3 { font-size: 1.25rem; line-height: 1.35; }
   .sedes__control, .calidad__control { display: none; }
 }
 
+/* Móvil amplio: más accesos en la barra y dos columnas. */
+@media (min-width: 36rem) {
+  .filtros { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .barra__enlace:nth-last-child(-n+2) { display: flex; }
+  .barra__servicios { gap: 1.6rem; }
+  .rejilla { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .sedes__pasos { gap: .8rem; }
+  .sedes__indice { margin-right: .7rem; }
+  .portada__tour { min-height: 3.5rem; }
+  .sedes__alternar { margin-left: 1rem; }
+  .sedes__radio { width: 2.25rem; }
+  .portada__titulo { font-size: clamp(4rem, 6vw, 5.4rem); }
+}
+
+/* Tablet: accesos horizontales y redes visibles. */
+@media (min-width: 48rem) {
+  .ejemplos { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .cifras { grid-template-columns: repeat(4, 1fr); }
+  .pie__comparar { margin-left: auto; }
+  .barra .redes { display: flex; }
+  .barra__idioma { margin-left: 1rem; padding-left: 1.25rem; position: relative; }
+  .barra__idioma::before { position: absolute; left: 0; content: ""; height: 1rem; border-left: 1px solid #ffffff80; }
+  .portada::before {
+    background: linear-gradient(90deg, #002f27f7, #00382ee6 21%, #00352cba 44%, #002d251a 79%),
+                linear-gradient(0deg, #001c19f5, #001c1999 23%, transparent 43%);
+  }
+  .portada__interior { padding-block: clamp(4rem, 5.4vw, 5.5rem) 5.9rem; }
+  .portada__acciones { margin-top: 2.15rem; }
+  .sedes__panel { margin-bottom: 3.25rem; }
+  .agenda__lista { grid-template-columns: 1.05fr 1fr; }
+  .evento--destacado { grid-row: span 2; }
+  .cifras__dato + .cifras__dato { border-left: 1px solid #ffffff45; }
+  .galeria { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .galeria .galeria__opcion { --inicio: var(--corte); --fin: var(--corte); margin-left: calc(-1 * var(--corte)); min-height: 16rem; padding-inline: 1.2rem; }
+  .galeria .galeria__opcion:nth-child(3n+1) { --inicio: 0px; margin-left: 0; }
+  .galeria .galeria__opcion:nth-child(3n) { --fin: 0px; }
+  .accesos { grid-template-columns: repeat(4, 1fr) 1.25fr; padding: 1.55rem .5rem; }
+  .accesos__enlace { flex-direction: column; padding: .45rem .25rem; text-align: center; }
+  .accesos__enlace:last-child { grid-column: auto; }
+  .accesos__enlace + .accesos__enlace { border-left: 1px solid var(--linea); }
+  .universidad { grid-template-columns: 1fr 1fr; }
+  .universidad__contenido { max-width: 39rem; }
+}
+
+/* Escritorio: tres tarjetas por fila y cuatro perfiles. */
+@media (min-width: 62rem) {
+  .filtros { grid-template-columns: .85fr 1.2fr 1fr 1.5fr auto; }
+  .filtros--agenda { grid-template-columns: 1fr 1fr 1.2fr auto; }
+  :root { --margen: 6%; }
+  .galeria { --corte: 2.15rem; grid-template-columns: repeat(6,minmax(0,1fr)); }
+  .galeria .galeria__opcion:nth-child(4) { --inicio: var(--corte); margin-left: calc(-1 * var(--corte)); }
+  .galeria .galeria__opcion:nth-child(3) { --fin: var(--corte); }
+  .galeria .galeria__opcion { min-height: clamp(18rem,24vw,22rem); padding: 1rem .8rem 1.65rem; }
+  .pie__interior { grid-template-columns: 1.35fr 1fr 1fr 1fr; }
+  .pie__identidad { grid-column: 1; grid-row: 1 / span 2; }
+  /* El borde difuminado deja libre la zona del título en pantallas grandes. */
+  .sedes__foto, .sedes__video {
+    width: 76%;
+    left: auto;
+    mask-image: linear-gradient(90deg, transparent, black 30%);
+  }
+  .atencion { right: .65rem; }
+  .galeria__nombre { padding-right: .8rem; }
+  .rejilla { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .rejilla--perfiles { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .accesos__enlace { flex-direction: row; font-size: 1.05rem; gap: 1rem; padding-inline: 1rem; }
+  .accesos__enlace .icono { font-size: 1.8rem; }
+}
+
+/* El menú completo solo aparece cuando caben los siete destinos. */
+@media (min-width: 72rem) {
+  .cabecera__control, .cabecera__abrir { display: none; }
+  .cabecera__fila { flex-wrap: nowrap; gap: 2.5vw; padding-block: 1.1rem; }
+  .cabecera__marca { width: clamp(10rem, 13.8vw, 12.6rem); }
+  .menu { display: flex; width: auto; flex-direction: row; order: 0; gap: clamp(1rem, 2vw, 2rem); padding: 0; }
+  .menu__enlace { font-size: clamp(.86rem, 1.09vw, 1rem); position: relative; }
+  .menu__enlace[aria-current]::after { content: ""; position: absolute; inset: auto 0 0; height: 3px; background: var(--verde); }
+  .boton--principal { font-size: 1rem; padding: .95rem 1.5rem; }
+  .galeria .galeria__opcion { padding-inline: 1.3rem; }
+}
+
+/* Respeto por la preferencia de movimiento reducido. */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { transition: none; }
+  .enlace:hover .icono, .boton:hover .icono { transform: none; }
+}
+
 /* 14. Fundido de la fotografía al seleccionar otra sede. */
 @keyframes espe-foto {
   from { opacity: .65; }

@@ -1,7 +1,7 @@
 # ESPE | Portada institucional con HTML y CSS
 
 Proyecto académico de **Fundamentos Web · Segundo parcial**  
-**Integrantes:** Brenda, Brayan y Diego.
+**Integrantes:** Brenda Aguirre, Brayan Cevallos y Diego Hidalgo.
 
 Recreación académica de la página de inicio de la [Universidad de las Fuerzas Armadas ESPE](https://www.espe.edu.ec/). El proyecto toma como referencia los contenidos y recursos institucionales. Esta versión se desarrolló con apoyo de IA y se optimizó para reducir el tamaño de los archivos multimedia.
 

@@ -835,6 +835,58 @@ h3 { font-size: 1.25rem; line-height: 1.35; }
   border-radius: var(--radio) var(--radio) 0 0;
 }
 
+/* Investigación y oferta · Solo si se permite el movimiento. */
+@media screen and (prefers-reduced-motion: no-preference) {
+
+  /* Investigación: misma elevación y sombra que en Noticias. */
+  .linea {
+    transition: transform .26s ease-out, box-shadow .26s ease-out;
+  }
+
+  .linea:is(:hover, :focus-within) {
+    transform: translateY(-4px);
+    box-shadow: 0 12px 22px -12px #002f243b;
+  }
+
+  /* Mantener visible el contorno del enlace al usar el teclado. */
+  .linea:not(:focus-within) {
+    overflow: hidden;
+  }
+
+  /* El recorte compensa el zoom sin añadir un envoltorio a la foto. */
+  .linea__foto {
+    clip-path: inset(0 round var(--radio) var(--radio) 0 0);
+    transition: transform .38s cubic-bezier(.22, .61, .36, 1),
+                clip-path .38s cubic-bezier(.22, .61, .36, 1);
+  }
+
+  .linea:is(:hover, :focus-within) > .linea__foto {
+    transform: scale(1.03);
+    clip-path: inset(calc(1.5% / 1.03) round var(--radio) var(--radio) 0 0);
+  }
+
+  /* Oferta: conservar el polígono y el desplazamiento horizontal. */
+  .muestra-oferta > img {
+    transform-origin: center bottom;
+    transition: transform .38s cubic-bezier(.22, .61, .36, 1);
+  }
+
+  /* Las fotos de los extremos crecen hacia dentro de la fila. */
+  .muestra-oferta > img:first-child {
+    transform-origin: left bottom;
+  }
+
+  .muestra-oferta > img:last-child {
+    transform-origin: right bottom;
+  }
+
+  /* El puntero activa una foto y el foco de la región activa las seis. */
+  .muestra-oferta > img:hover,
+  .muestra-oferta:focus-visible > img {
+    transform: translateY(-4px) scale(1.03);
+  }
+}
+
 /* ==========================================================
    22. CORRECCIÓN: visualización inmediata de las cifras.
    Elimina los retrasos de entrada y mantiene la marquesina.

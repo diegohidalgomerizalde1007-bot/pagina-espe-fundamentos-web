@@ -202,6 +202,74 @@
         </article>
       </div>
     </section>
+
+    <!-- ESPE: fechas, lugares y títulos de los encuentros. IA: formulario GET y tarjetas con descripciones breves. -->
+    <section class="agenda" id="eventos">
+      <div class="marco seccion">
+        <header class="seccion__cabecera">
+        <h2 class="seccion__titulo">Eventos</h2>
+        <a class="enlace" href="https://www.espe.edu.ec/hub-eventos/">Ver todos los eventos <svg class="icono" aria-hidden="true" viewBox="0 0 24 24"><path d="M3 12h18m-7-7 7 7-7 7"/></svg></a>
+      </header>
+        <p class="texto">Revisa todas las actividades que ofrece la ESPE para distintos tipos de público.</p>
+        <form class="filtros filtros--agenda" action="https://www.espe.edu.ec/hub-eventos/" method="get" aria-label="Buscar eventos">
+          <label class="filtros__campo">Buscar eventos
+            <input class="filtros__control" type="search" name="evp_buscar" placeholder="Nombre del evento">
+          </label>
+          <label class="filtros__campo">Tipo de evento
+            <select class="filtros__control" name="evp_cat">
+              <option value="">Todos los tipos</option>
+              <option value="congreso">Congreso</option>
+              <option value="convocatoria">Convocatoria</option>
+              <option value="encuentro">Encuentro</option>
+              <option value="feria">Feria</option>
+              <option value="seminario">Seminario</option>
+            </select>
+          </label>
+          <label class="filtros__campo">Sede del evento
+            <select class="filtros__control" name="evp_sede">
+              <option value="">Todas las sedes</option>
+              <option value="campus-latacunga">Campus Latacunga</option>
+              <option value="campus-matriz-sangolqui">Campus Matriz Sangolquí</option>
+              <option value="campus-santo-domingo">Campus Santo Domingo</option>
+              <option value="iasa-i">IASA I</option>
+              <option value="esma">Unidad Académica Especial ESMA</option>
+              <option value="esmena">Unidad Académica Especial ESMENA</option>
+              <option value="esmil">Unidad Académica Especial ESMIL</option>
+              <option value="essuna">Unidad Académica Especial ESSUNA</option>
+              <option value="etfa">Unidad Académica Especial ETFA</option>
+            </select>
+          </label>
+          <button class="boton" type="submit">Buscar</button>
+        </form>
+        <div class="agenda__lista">
+          <article class="evento evento--destacado">
+            <span class="evento__etiqueta evento__etiqueta--destacada">Destacado</span>
+            <img class="evento__imagen" src="recursos/novena_navidad_espe_prueba-1024x472.webp" alt="Cartel de la Novena Navideña de la ESPE" width="1024" height="472" loading="lazy">
+            <p class="evento__periodo"><time datetime="2026-12-11">11</time> al <time datetime="2026-12-22">22 de diciembre de 2026</time></p>
+            <h3 class="evento__titulo">Novena Navideña</h3>
+            <p class="evento__lugar"><svg class="icono" aria-hidden="true" viewBox="0 0 24 24"><path d="M20 10q0 5-8 12-8-7-8-12a8 8 0 1 1 16 0ZM15 10a3 3 0 1 1-6 0 3 3 0 1 1 6 0Z"/></svg> Patera de la Universidad</p>
+            <p class="texto">La ESPE invita a la comunidad universitaria a compartir la novena en el campus.</p>
+            <a class="enlace" href="https://www.espe.edu.ec/eventos/novena-navidena/" aria-label="Ver detalles de la Novena Navideña">Ver detalles <svg class="icono" aria-hidden="true" viewBox="0 0 24 24"><path d="M3 12h18m-7-7 7 7-7 7"/></svg></a>
+          </article>
+          <article class="evento">
+            <time class="evento__fecha" datetime="2026-12-23">23 <span class="evento__mes">Dic</span></time>
+            <span class="evento__etiqueta">Encuentro</span>
+            <h3 class="evento__titulo">Misa Navideña</h3>
+            <time class="evento__hora" datetime="2026-12-23T09:00">23 de diciembre de 2026 · 09:00</time>
+            <p class="evento__lugar"><svg class="icono" aria-hidden="true" viewBox="0 0 24 24"><path d="M20 10q0 5-8 12-8-7-8-12a8 8 0 1 1 16 0ZM15 10a3 3 0 1 1-6 0 3 3 0 1 1 6 0Z"/></svg> Coliseo Grad. Miguel Iturralde</p>
+            <a class="enlace" href="https://www.espe.edu.ec/eventos/misa-navidena/" aria-label="Ver detalles de Misa Navideña">Ver detalles <svg class="icono" aria-hidden="true" viewBox="0 0 24 24"><path d="M3 12h18m-7-7 7 7-7 7"/></svg></a>
+          </article>
+          <article class="evento">
+            <time class="evento__fecha" datetime="2026-12-23">23 <span class="evento__mes">Dic</span></time>
+            <span class="evento__etiqueta">Encuentro</span>
+            <h3 class="evento__titulo">Pase del niño</h3>
+            <time class="evento__hora" datetime="2026-12-23T10:00">23 de diciembre de 2026 · 10:00</time>
+            <p class="evento__lugar"><svg class="icono" aria-hidden="true" viewBox="0 0 24 24"><path d="M20 10q0 5-8 12-8-7-8-12a8 8 0 1 1 16 0ZM15 10a3 3 0 1 1-6 0 3 3 0 1 1 6 0Z"/></svg> Coliseo Grad. Miguel Iturralde</p>
+            <a class="enlace" href="https://www.espe.edu.ec/eventos/pase-del-nino/" aria-label="Ver detalles de Pase del niño">Ver detalles <svg class="icono" aria-hidden="true" viewBox="0 0 24 24"><path d="M3 12h18m-7-7 7 7-7 7"/></svg></a>
+          </article>
+        </div>
+      </div>
+    </section>
   </main>
 </body>
 </html>

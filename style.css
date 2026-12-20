@@ -312,6 +312,59 @@ h3 { font-size: 1.25rem; line-height: 1.35; }
 .noticia__titulo { font-size: 1.35rem; }
 .noticia .enlace { margin-top: auto; }
 
+/* Agenda. El encuentro destacado conserva el cartel completo y su borde verde. */
+.agenda, .universidad { background: var(--nube); }
+.agenda__lista { display: grid; gap: 1.2rem; }
+.evento, .programa { border-radius: var(--radio); padding: clamp(1rem, 2vw, 1.5rem); }
+.evento {
+  display: grid;
+  align-content: center;
+  justify-items: start;
+  grid-template-columns: auto 1fr;
+  column-gap: clamp(.85rem, 2vw, 1.65rem);
+  background: white;
+  border: 1px solid var(--linea);
+}
+.evento--destacado { display: flex; flex-direction: column; align-items: start; border: 2px solid var(--verde); }
+.evento__imagen { width: 100%; border-radius: var(--radio-control); margin-block: .9rem; }
+.evento__etiqueta { color: #1555a0; background: #e5f1ff; padding: .28rem .8rem; border-radius: 2rem; font-weight: 800; font-size: .82rem; }
+.evento__etiqueta--destacada { color: white; background: var(--verde); text-transform: uppercase; letter-spacing: .1em; font-size: .75rem; }
+.evento__fecha { grid-row: 1 / span 5; align-self: center; color: var(--verde); text-align: center; font-size: clamp(2rem, 3vw, 3rem); font-weight: 800; line-height: 1.1; }
+.evento__mes { display: block; font-size: .95rem; text-transform: uppercase; letter-spacing: .08em; }
+.evento__periodo { color: var(--verde); font-weight: 800; font-size: .9rem; }
+.evento__titulo { margin-block: .6rem .4rem; font-size: clamp(1.25rem, 2vw, 1.6rem); }
+.evento__hora, .evento__lugar { font-size: .9rem; }
+.evento__lugar { display: flex; align-items: center; gap: .35rem; margin-block: .35rem; color: var(--gris); }
+.evento .enlace { margin-top: .4rem; }
+.programa__titulo { margin-block: 1.25rem .65rem; }
+.programa__titulo .icono { width: 1em; }
+
+/* ESPE: filtros de carreras y eventos. IA: controles nativos con ancho flexible. */
+.buscador { padding-top: var(--seccion); }
+.filtros {
+  display: grid;
+  align-items: end;
+  gap: 1rem;
+  margin-top: var(--aire);
+  background: var(--nube);
+  padding: 1.5rem;
+  border-radius: var(--radio);
+}
+.filtros--agenda { padding: 0; margin-block: 1.5rem 2rem; }
+.filtros__campo { display: grid; min-width: 0; gap: .4rem; font-size: .9rem; font-weight: 800; }
+.filtros__control {
+  appearance: auto;
+  font: 550 .95rem var(--fuente);
+  color: var(--tinta);
+  width: 100%;
+  min-width: 0;
+  height: 3.25rem;
+  padding: 0 .75rem;
+  border-radius: var(--radio-control);
+  border: 1px solid #71847c;
+  background: white;
+}
+
 /* Movimiento decorativo del campus y de las imágenes. Los controles permanecen quietos. */
 @keyframes espe-panel {
   from { opacity: .3; transform: translateY(10px); }

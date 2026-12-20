@@ -369,6 +369,12 @@ h3 { font-size: 1.25rem; line-height: 1.35; }
   background: white;
 }
 
+/* ESPE: líneas de investigación. IA: estructura compartida con las tarjetas académicas. */
+.investigacion { padding-bottom: var(--seccion); }
+.investigacion > .texto, .calidad .texto { margin-block: 1rem 1.8rem; }
+.linea { display: flex; flex-direction: column; align-items: start; gap: .9rem; border-top: 2px solid var(--verde); padding-top: 1.25rem; }
+.linea .enlace { margin-top: auto; text-align: left; }
+
 /* Movimiento decorativo del campus y de las imágenes. Los controles permanecen quietos. */
 @keyframes espe-panel {
   from { opacity: .3; transform: translateY(10px); }
@@ -512,4 +518,12 @@ h3 { font-size: 1.25rem; line-height: 1.35; }
 .muestra-oferta img + img { margin-left: calc(-1 * var(--corte)); }
 .muestra-oferta img:first-child { --izq: 0px; }
 .muestra-oferta img:last-child { --der: 0px; }
+
+/* AÑADIDO: solo las fotos de los tres artículos de investigación. */
+.linea__foto {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  border-radius: var(--radio) var(--radio) 0 0;
+}
 

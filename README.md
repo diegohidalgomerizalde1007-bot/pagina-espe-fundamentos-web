@@ -13,9 +13,9 @@ Construir una portada adaptable a celulares, tabletas y computadoras usando HTML
 
 | Turno | Integrante | Responsabilidad de integración |
 | --- | --- | --- |
-| 1 | Brenda | Estructura HTML, estilos base, cabecera, sedes, accesos rápidos, galería de formación y diseño adaptable. |
-| 2 | Brayan | Noticias, eventos, buscador de carreras, investigación, universidad y Alumni. |
-| 3 | Diego | Certificaciones, cifras, pie de página, animaciones, comparación y pruebas finales. |
+| 1 | Brenda Aguirre | Estructura HTML, estilos base, cabecera, sedes, accesos rápidos, galería de formación y diseño adaptable. |
+| 2 | Brayan Cevallos | Noticias, eventos, buscador de carreras, investigación, universidad y Alumni. |
+| 3 | Diego Hidalgo | Certificaciones, cifras, pie de página, animaciones, comparación y pruebas finales. |
 
 ## Tecnologías y diseño
 

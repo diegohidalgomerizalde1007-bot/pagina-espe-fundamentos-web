@@ -259,6 +259,51 @@ h3 { font-size: 1.25rem; line-height: 1.35; }
 .seccion__titulo::before { content: ""; width: 5px; height: .9em; background: var(--oro); border-radius: 2px; }
 .rejilla { display: grid; gap: var(--aire); }
 
+/* Formación. Cada enlace conserva su área de foco rectangular.
+   Los bordes inclinados de las fotos se encajan con un solape de la misma medida. */
+.galeria {
+  --corte: 1rem;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: .45rem;
+}
+.galeria__opcion {
+  --inicio: var(--corte);
+  --fin: var(--corte);
+  isolation: isolate;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  padding: 1.35rem .68rem 1.15rem;
+  min-height: 12rem;
+  color: white;
+}
+.galeria__foto, .galeria__opcion::before {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  clip-path: polygon(var(--inicio) 0, 100% 0, calc(100% - var(--fin)) 100%, 0 100%);
+}
+.galeria__foto { z-index: -2; }
+.galeria__opcion::before {
+  z-index: -1;
+  content: "";
+  background: linear-gradient(0deg,#002b24fa, #002b24cb 26%, #002b2410 78%);
+}
+.galeria__opcion:nth-child(odd) { --inicio: 0px; }
+.galeria__opcion:nth-child(even) { --fin: 0px; margin-left: calc(-1 * var(--corte)); }
+.galeria__opcion:nth-child(1) .galeria__foto { object-position: 32% center; }
+.galeria__opcion:nth-child(3) .galeria__foto { object-position: 64% center; }
+.galeria__opcion:nth-child(5) .galeria__foto { object-position: 65% center; }
+.galeria__nombre { display: grid; gap: .7rem; padding-right: var(--fin); font-size: clamp(.94rem, 1.45vw, 1.35rem); font-weight: 800; line-height: 1.15; }
+.galeria__nombre .icono { grid-row: 1; color: var(--oro); width: 1.35rem; height: 1.35rem; stroke-width: 2.3; }
+.galeria__opcion:hover { text-decoration: none; }
+.galeria__opcion:focus-visible { z-index: 1; }
+#noticias { padding-top: 0; }
+
 /* Movimiento decorativo del campus y de las imágenes. Los controles permanecen quietos. */
 @keyframes espe-panel {
   from { opacity: .3; transform: translateY(10px); }

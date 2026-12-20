@@ -391,6 +391,24 @@ h3 { font-size: 1.25rem; line-height: 1.35; }
 .perfil__historia summary { color: var(--verde); cursor: pointer; font-weight: 800; padding: .6rem; }
 .perfil__historia blockquote { margin: .65rem 0; text-align: left; font-size: .94rem; padding-left: 1rem; border-left: 3px solid var(--oro); }
 
+/* Certificaciones y cifras accesibles con o sin movimiento. */
+.calidad { background: var(--nube); }
+.calidad__sellos { display: flex; flex-wrap: wrap; justify-content: center; gap: 1rem; background: white; border-radius: var(--radio); padding: 1rem; }
+.calidad__sello { width: clamp(6rem, 11vw, 8.6rem); object-fit: contain; }
+.cifras { display: grid; grid-template-columns: repeat(2, 1fr); gap: var(--aire) 1rem; margin-bottom: 1.35rem; }
+.cifras__dato { display: flex; flex-direction: column-reverse; text-align: center; }
+.cifras dd { color: var(--oro); font-size: clamp(2rem, 4vw, 3.3rem); font-weight: 800; margin: 0; letter-spacing: -.04em; }
+.calidad__nota { text-align: center; font-size: .85rem; color: #cee1db; }
+
+/* Logotipos en escala de grises y cifras de alto contraste. */
+.calidad .seccion { position: relative; }
+.calidad__sello { filter: grayscale(1) contrast(1.1); }
+.calidad__pausa { color: var(--bosque); background: white; border-color: var(--linea); margin: 0 0 .65rem auto; }
+.calidad__pausa:hover { background: var(--linea); }
+.impacto { padding-block: var(--seccion); background: #102c28; color: white; }
+.cifras__dato { justify-content: flex-end; }
+.cifras__dato:nth-child(even) { border-left: 1px solid #ffffff45; }
+
 /* Movimiento decorativo del campus y de las imágenes. Los controles permanecen quietos. */
 @keyframes espe-panel {
   from { opacity: .3; transform: translateY(10px); }
@@ -509,6 +527,64 @@ h3 { font-size: 1.25rem; line-height: 1.35; }
   to   { opacity: 1; }
 }
 
+/* 16. Las cifras se revelan desde abajo, con un rebote breve.
+   El valor real del HTML permanece intacto durante toda la animación. */
+@keyframes espe-conteo {
+  from { opacity: 0; transform: translateY(.45em); }
+  65%  { opacity: 1; transform: translateY(-.08em); }
+  85%  { opacity: 1; transform: translateY(.03em); }
+  to   { opacity: 1; transform: none; }
+}
+
+/* 17. Las dos series son idénticas. Al recorrer la mitad de la pista,
+   el primer logo de la copia ocupa el lugar del primero original. */
+@keyframes espe-marquesina {
+  from { transform: translateX(0); }
+  to   { transform: translateX(-50%); }
+}
+
+/* 18. Base estática para impresión y movimiento reducido.
+   Solo la primera serie participa en la distribución original. */
+.calidad__pista { display: contents; }
+.calidad__pista > img[alt=""] { display: none; }
+
+@media screen and (prefers-reduced-motion: no-preference) {
+  /* 19. Entrada escalonada al cargar en navegadores sin línea de tiempo de vista. */
+  .cifras dd { animation: espe-conteo .75s ease-out backwards; }
+  .cifras__dato:nth-child(2) dd { animation-delay: .12s; }
+  .cifras__dato:nth-child(3) dd { animation-delay: .24s; }
+  .cifras__dato:nth-child(4) dd { animation-delay: .36s; }
+
+  /* 20. Si el navegador lo admite, la entrada sigue el desplazamiento.
+     Cada valor comienza un poco después y termina dentro de la pantalla. */
+  @supports (animation-timeline: view()) and (animation-range: entry 0% entry 100%) {
+    .cifras { view-timeline: --espe-cifras block; }
+    .cifras .cifras__dato dd {
+      animation-timeline: --espe-cifras;
+      animation-duration: auto;
+      animation-delay: 0s;
+      animation-range: entry 0% entry 64%;
+    }
+    .cifras__dato:nth-child(2) dd { animation-range: entry 12% entry 76%; }
+    .cifras__dato:nth-child(3) dd { animation-range: entry 24% entry 88%; }
+    .cifras__dato:nth-child(4) dd { animation-range: entry 36% entry 100%; }
+  }
+
+  /* 21. La ventana recorta la fila. El espacio final compensa el último
+     hueco para que las dos mitades midan exactamente lo mismo. */
+  .calidad__sellos { overflow: hidden; justify-content: flex-start; }
+  .calidad__pista {
+    display: flex;
+    flex: none;
+    align-items: center;
+    gap: inherit;
+    padding-inline-end: 1rem;
+    animation: espe-marquesina 48s linear infinite;
+  }
+  .calidad__pista > img[alt=""] { display: block; }
+  .calidad__sello { flex: none; }
+}
+
 /* AÑADIDO: fila diagonal con desplazamiento horizontal en móvil. */
 .muestra-oferta {
   display: flex;
@@ -543,3 +619,34 @@ h3 { font-size: 1.25rem; line-height: 1.35; }
   border-radius: var(--radio) var(--radio) 0 0;
 }
 
+/* ==========================================================
+   22. CORRECCIÓN: visualización inmediata de las cifras.
+   Elimina los retrasos de entrada y mantiene la marquesina.
+   ========================================================== */
+
+/* Mostrar inmediatamente el contenedor y su fondo oscuro. */
+#calidad {
+  animation: none;
+  opacity: 1;
+  transform: none;
+}
+
+/* Mostrar los cuatro números sin esperar al desplazamiento. */
+#calidad .cifras dd {
+  animation: none;
+  animation-delay: 0s;
+  animation-timeline: auto;
+  opacity: 1;
+  transform: none;
+}
+
+/* Conservar la entrada original del bloque de certificaciones. */
+@media screen and (prefers-reduced-motion: no-preference) {
+  #calidad > .seccion {
+    animation: espe-entrada .42s ease-out .25s backwards;
+  }
+
+  #calidad:is(:target, :focus-within) > .seccion {
+    animation-delay: -1s;
+  }
+}

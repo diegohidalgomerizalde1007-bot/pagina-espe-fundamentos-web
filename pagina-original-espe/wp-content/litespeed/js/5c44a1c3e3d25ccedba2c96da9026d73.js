@@ -1,0 +1,2 @@
+document.addEventListener('DOMContentLiteSpeedLoaded',function(){for(var cookieName in wpml_cookies){var cookieData=wpml_cookies[cookieName];var lifetime=cookieData.maxAge?'max-age='+cookieData.maxAge:'expires='+cookieData.expires;document.cookie=cookieName+'='+cookieData.value+'; '+lifetime+'; path='+cookieData.path+'; SameSite=Lax'}})
+;
